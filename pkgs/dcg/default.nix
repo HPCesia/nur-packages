@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dcg";
-  version = "0.17.1";
+  version = "0.17.2";
 
   src = fetchFromGitHub {
     owner = "Dicklesworthstone";
     repo = "destructive_command_guard";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PcAWYS4dZg/oHg+9nRkX4i0QJoa/OG0yorCEOZsx/8w=";
+    hash = "sha256-ToHk39VX3ajvHusi0hjv8EJighb+2Ym/zIlPlfe0WRU=";
   };
 
-  cargoHash = "sha256-rLIVs56qpkmHcKTtuDIUE/YBKzObGobBpeynEPGaEBY=";
+  cargoHash = "sha256-GvMuwgEQziPiJacRk/SsQZByWzywIIxr8Z+t/ZHi9Uw=";
 
   nativeBuildInputs = [pkg-config];
 
