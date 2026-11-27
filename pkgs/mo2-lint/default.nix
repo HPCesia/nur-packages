@@ -11,13 +11,13 @@
   nix-update-script,
   protontricks,
 }: let
-  version = "7.0.5";
+  version = "7.1.0";
 
   mo2-lint-src = fetchFromGitHub {
     owner = "Furglitch";
     repo = "modorganizer2-linux-installer";
     tag = version;
-    hash = "sha256-wFph+55t6aWIDM3axQN604b6pOL1vbtneaPjWabIzKA=";
+    hash = "sha256-VTwx7MBJBBSILCFbYy1batl43YBGYANySryHRkNFGR8=";
   };
 
   python-embed = fetchurl {
