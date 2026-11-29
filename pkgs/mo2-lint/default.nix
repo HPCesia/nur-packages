@@ -126,7 +126,6 @@
     with ps; [
       certifi
       click
-      python-dotenv
       inquirerpy
       loguru
       packaging
@@ -136,6 +135,9 @@
       pyyaml
       requests
       send2trash
+      textual
+      tomlkit
+      vdf
       websockets
       (python3Packages.toPythonModule protontricks)
     ]);
