@@ -10,6 +10,9 @@
   makeWrapper,
   nix-update-script,
   protontricks,
+  cabextract,
+  p7zip,
+  winetricks,
 }: let
   version = "7.1.0";
 
@@ -191,12 +194,14 @@
         --set MO2_MAIN "$out/share/mo2-lint/src/mo2-lint/__init__.py" \
         --set MO2_PROG "${finalAttrs.pname}" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
+        --prefix PATH : ${lib.makeBinPath [cabextract p7zip winetricks]} \
         --set-default LOGURU_LEVEL "INFO"
       makeWrapper ${runtime-python-deps}/bin/python $out/share/mo2-lint/dist/nxm-handler \
         --add-flags "$out/share/mo2-lint/launcher.py" \
         --set MO2_MAIN "$out/share/mo2-lint/src/nxm-handler/__init__.py" \
         --set MO2_PROG "nxm-handler" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
+        --prefix PATH : ${lib.makeBinPath [cabextract p7zip winetricks]} \
         --set-default LOGURU_LEVEL "INFO"
 
       runHook postInstall
