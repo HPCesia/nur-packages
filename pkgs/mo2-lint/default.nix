@@ -104,7 +104,6 @@
         --paths src \
         --hidden-import loguru \
         --hidden-import yaml \
-        --hidden-import configparser \
         --add-data "configs;cfg" \
         --icon Z:$PWD/.github/README/logo.ico \
         Z:$PWD/src/redirector/__init__.py
@@ -143,7 +142,6 @@
     ]);
 
   mo2-lint = stdenv.mkDerivation (finalAttrs: {
-    name = "mo2-lint";
     pname = "mo2-lint";
 
     inherit version;
@@ -153,68 +151,61 @@
 
     nativeBuildInputs = [makeWrapper];
 
+    dontBuild = true;
+
     postPatch = ''
-      # Fix fallback path: upstream uses Path(__file__).resolve() which points
-      # to the py file itself, but joinpath needs a directory. Add .parent so the
-      # fallback resolves to src/mo2-lint/ where the cfg/dist symlinks live.
-      # `|| true` for forward-compat if upstream fixes this in a future release.
-      sed -i 's/Path(__file__)/Path(__file__).parent/g' src/mo2-lint/util/internal_file.py || true
+      # pre_init() hardcodes a TRACE level LOGURU_LEVEL cannot override.
+      substituteInPlace src/mo2-lint/__init__.py \
+        --replace-fail 'add_loggers(log_level="TRACE", script="mo2-lint", process="pre-check")' \
+                       'add_loggers(log_level="WARNING", script="mo2-lint", process="pre-check")'
 
-      # Nix store files have 0o444 (read-only). When copy2 places config files
-      # from the store into ~/.config/mo2-lint/, they must be made writable.
-      sed -i 's/copy2(src, dest)/copy2(src, dest); import os; os.chmod(dest, 0o644)/g' src/mo2-lint/__init__.py
+      # Settings defaults load before settings.toml is seeded; startup must not
+      # reach GitHub, and Nix owns the app version.
+      substituteInPlace src/mo2-lint/util/variables.py \
+        --replace-fail 'check_updates: bool = True' \
+                       'check_updates: bool = False' \
+        --replace-fail 'check_updates=installer.get("check_updates", True)' \
+                       'check_updates=installer.get("check_updates", False)' \
+        --replace-fail 'refresh_configs: bool = True' \
+                       'refresh_configs: bool = False' \
+        --replace-fail 'refresh_configs=installer.get("refresh_configs", True)' \
+                       'refresh_configs=installer.get("refresh_configs", False)'
 
-      # Same read-only Nix store issue for downloaded mod archives etc.
-      sed -i 's/copy2(internal_path, output)/copy2(internal_path, output); import os; os.chmod(output, 0o644)/g' src/mo2-lint/util/nexus/install_handler.py
-
-      # click uses sys.argv[0] for prog_name in help/version output. Set it to
-      # the package name instead of a nix store path or plain "python".
-      sed -i '1s/^/import sys; sys.argv[0] = "${finalAttrs.pname}"\n/' src/mo2-lint/__init__.py
-
-      # pre_init() is called at module import time (before CLI arg parsing) and
-      # hardcodes TRACE, dumping ~40 lines of config parse dumps and trace
-      # messages. Bump to WARNING so only real issues show during startup.
-      sed -i 's/add_loggers(log_level="TRACE", script="mo2-lint", process="pre-check")/add_loggers(log_level="WARNING", script="mo2-lint", process="pre-check")/' src/mo2-lint/__init__.py
-    '';
-
-    buildPhase = ''
-      runHook preBuild
-
-      mkdir -p dist
-      ln -s ${mo2-redirector}/dist/mo2-redirector.exe dist/
-
-      runHook postBuild
+      substituteInPlace configs/settings.toml \
+        --replace-fail 'check_updates = true' 'check_updates = false' \
+        --replace-fail 'refresh_configs = true' 'refresh_configs = false'
     '';
 
     installPhase = ''
       runHook preInstall
 
-      mkdir -p $out/share/mo2-lint
-      cp -r src configs dist $out/share/mo2-lint/
-      ln -s $out/share/mo2-lint/configs $out/share/mo2-lint/src/mo2-lint/util/cfg
-      ln -s $out/share/mo2-lint/dist $out/share/mo2-lint/src/mo2-lint/util/dist
+      mkdir -p $out/share/mo2-lint/dist
+      cp -r src configs $out/share/mo2-lint/
+      cp ${mo2-redirector}/dist/mo2-redirector.exe $out/share/mo2-lint/dist/
+      install -Dm644 ${./launcher.py} $out/share/mo2-lint/launcher.py
 
+      # remove_loggers() logs through loguru's default handler (LOGURU_LEVEL).
       mkdir -p $out/bin
       makeWrapper ${runtime-python-deps}/bin/python $out/bin/${finalAttrs.pname} \
-        --add-flags "$out/share/mo2-lint/src/mo2-lint/__init__.py" \
+        --add-flags "$out/share/mo2-lint/launcher.py" \
+        --set MO2_MAIN "$out/share/mo2-lint/src/mo2-lint/__init__.py" \
+        --set MO2_PROG "${finalAttrs.pname}" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
-        --set MEIPASS "$out/share/mo2-lint" \
-        --set _MEIPASS2 "$out/share/mo2-lint" \
         --set-default LOGURU_LEVEL "INFO"
       makeWrapper ${runtime-python-deps}/bin/python $out/share/mo2-lint/dist/nxm-handler \
-        --add-flags "$out/share/mo2-lint/src/nxm-handler/__init__.py" \
+        --add-flags "$out/share/mo2-lint/launcher.py" \
+        --set MO2_MAIN "$out/share/mo2-lint/src/nxm-handler/__init__.py" \
+        --set MO2_PROG "nxm-handler" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
-        --set MEIPASS "$out/share/mo2-lint" \
-        --set _MEIPASS2 "$out/share/mo2-lint" \
         --set-default LOGURU_LEVEL "INFO"
 
       runHook postInstall
     '';
 
     meta = {
-      description = "An easy-to-use Mod Organizer 2 installer for Linux, rewrited in Python.";
+      description = "An easy-to-use Mod Organizer 2 installer for Linux";
       homepage = "https://github.com/Furglitch/modorganizer2-linux-installer";
-      licence = lib.licenses.gpl3Only;
+      license = lib.licenses.gpl3Only;
       platforms = ["x86_64-linux"];
     };
   });
