@@ -177,6 +177,11 @@
       substituteInPlace configs/settings.toml \
         --replace-fail 'check_updates = true' 'check_updates = false' \
         --replace-fail 'refresh_configs = true' 'refresh_configs = false'
+
+      # The download cache takes priority over PATH
+      substituteInPlace src/mo2-lint/step/external_resources.py \
+        --replace-fail '    logger.info("Starting download process for Winetricks")' \
+                       '    if shutil.which("winetricks"): logger.debug("Using winetricks from PATH; skipping download."); return'
     '';
 
     installPhase = ''
@@ -195,6 +200,7 @@
         --set MO2_PROG "${finalAttrs.pname}" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
         --prefix PATH : ${lib.makeBinPath [cabextract p7zip winetricks]} \
+        --set WINETRICKS "${winetricks}/bin/winetricks" \
         --set-default LOGURU_LEVEL "INFO"
       makeWrapper ${runtime-python-deps}/bin/python $out/share/mo2-lint/dist/nxm-handler \
         --add-flags "$out/share/mo2-lint/launcher.py" \
@@ -202,6 +208,7 @@
         --set MO2_PROG "nxm-handler" \
         --prefix PYTHONPATH : "$out/share/mo2-lint/src" \
         --prefix PATH : ${lib.makeBinPath [cabextract p7zip winetricks]} \
+        --set WINETRICKS "${winetricks}/bin/winetricks" \
         --set-default LOGURU_LEVEL "INFO"
 
       runHook postInstall
