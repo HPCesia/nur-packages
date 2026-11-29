@@ -178,6 +178,17 @@
         --replace-fail 'check_updates = true' 'check_updates = false' \
         --replace-fail 'refresh_configs = true' 'refresh_configs = false'
 
+      # Wine runs inside steam-run's bubblewrap sandbox, where /tmp is a
+      # private tmpfs. Keep the tweaks file in the cache the sandbox mounts.
+      substituteInPlace src/mo2-lint/__init__.py src/mo2-lint/step/configure_prefix.py \
+        --replace-fail 'Path(tempfile.gettempdir()) / "mo2-lint-tweaks.reg"' \
+                       'Path("~/.cache/mo2-lint").expanduser() / "mo2-lint-tweaks.reg"'
+
+      substituteInPlace src/mo2-lint/__init__.py \
+        --replace-fail '        copy2(tweaks_file, edit_file)' \
+                       '        edit_file.parent.mkdir(parents=True, exist_ok=True)
+              copy2(tweaks_file, edit_file)'
+
       # The download cache takes priority over PATH
       substituteInPlace src/mo2-lint/step/external_resources.py \
         --replace-fail '    logger.info("Starting download process for Winetricks")' \
