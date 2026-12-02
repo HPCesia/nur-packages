@@ -5,19 +5,19 @@
   fetchurl,
 }: let
   pname = "navibeat";
-  version = "1.0.94";
+  version = "1.0.96";
 
   src =
     if stdenv.hostPlatform.isAarch64
     then
       fetchurl {
         url = "https://github.com/nenadjokic/navibeat-linux/releases/download/v${version}/NaviBeat-linux-aarch64-slim.AppImage";
-        hash = "sha256-aQ/Hoi7wCsUnK3e6e8tcIr7optF4OFBrM0AE420ougI=";
+        hash = "sha256-vCH6TzQvTPBFusarpzxr0EzpBpfVWXXSrItxnYLDvlU=";
       }
     else
       fetchurl {
         url = "https://github.com/nenadjokic/navibeat-linux/releases/download/v${version}/NaviBeat-linux-x86_64-slim.AppImage";
-        hash = "sha256-lEz2qG3VL1WamzMpsD6J5h7ZMSpUA4CaSVQjIsYlKr8=";
+        hash = "sha256-E5zDybywmvSOyLB21zkdIccj1AaQZtV/JyhYXbx3ogc=";
       };
 
   appimageContents = appimageTools.extract {inherit pname version src;};
