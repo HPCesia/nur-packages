@@ -8,18 +8,18 @@ helix-unwrapped.overrideAttrs (
   finalAttrs: _: {
     pname = "steelix-unwrapped";
 
-    version = "0-unstable-2026-11-20";
+    version = "0-unstable-2026-12-03";
 
     src = fetchFromGitHub {
       owner = "mattwparas";
       repo = "helix";
-      rev = "8c381ba3783046fe75c5fef7df6966711c1ff860";
-      hash = "sha256-NpYVWxEGnc3OmFeKH27CyHxYk+XScU/TA/+1gPAB9GU=";
+      rev = "6be323a8a3f018a13a7809bd922bb21bc0dcb297";
+      hash = "sha256-Jz6ZjvRdWVAKNXx7UI7tnXUGNpnupezXeZkz9Q+Q51c=";
     };
 
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (finalAttrs) src pname version;
-      hash = "sha256-FYypVmsYAM9PzzAU6IgkgpVtdYb1dROB7gprnauKeHg=";
+      hash = "sha256-eumrKsgmRaq/UdTt/xSAyuEwkPP71Z8Brtn9PfS27oA=";
     };
 
     cargoBuildFlags = [

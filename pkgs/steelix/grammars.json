@@ -483,10 +483,10 @@
   "rshtml": {
     "nurl": {
       "args": {
-        "hash": "sha256-bM8r4G5Y9bP1tOKtks9+Mydtj1eprQvyL8nMu09l5i8=",
+        "hash": "sha256-7RzjvJEMhtWDRnaoLki7FjTK9Y7+ZECE5gIqGUlx6DE=",
         "owner": "rshtml",
         "repo": "tree-sitter-rshtml",
-        "rev": "89ae0f3a5e221a83aad243def85e822616d3b3c2"
+        "rev": "a1499c58d4692ec5bc0faed790b4e90ab0fb8996"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -651,10 +651,10 @@
   "beancount": {
     "nurl": {
       "args": {
-        "hash": "sha256-WtZ3FindaePKbtlnilK9KkOoPxBaxRKNVM+8D52DtBE=",
+        "hash": "sha256-UJ8bswQJB7UYspNKLWaEXMOR4XlKVHfd7rvV5iaA5Tw=",
         "owner": "polarmutex",
         "repo": "tree-sitter-beancount",
-        "rev": "f3741a3a68ade59ec894ed84a64673494d2ba8f3"
+        "rev": "429cff869513cf9e34a2cf604fbfaaedc467e809"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -736,10 +736,10 @@
   "svelte": {
     "nurl": {
       "args": {
-        "hash": "sha256-N8PEw7m5BGYgpi/iTrS9GXmhQKAUlQ7/4bCvq72DwVo=",
+        "hash": "sha256-qEzK2sPmSFYBNMeLR7KNwReOkx3LIytUFbuF1BMFZsw=",
         "owner": "themixednuts",
         "repo": "tree-sitter-htmlx",
-        "rev": "80c3e698ec7379772c7f2aecb9b4b4c4ac52ff0b"
+        "rev": "c9b9cc35709fff494a3a9e41cd9471b633649e45"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -772,10 +772,10 @@
   "haskell": {
     "nurl": {
       "args": {
-        "hash": "sha256-0wmdbXHZbHkv4pTrB1fCbExx9E83l+zaocGa+SvQsZQ=",
+        "hash": "sha256-R4KAAaBoDUGuQtR2U+0xdB9iLclWBrm+/blqsCX5ZjQ=",
         "owner": "tree-sitter",
         "repo": "tree-sitter-haskell",
-        "rev": "0975ef72fc3c47b530309ca93937d7d143523628"
+        "rev": "97288e585b0bd44199720280d067fa35bacd81ff"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -1338,10 +1338,10 @@
   "robot": {
     "nurl": {
       "args": {
-        "hash": "sha256-bgOn0CeA/Bc5x20sVLW2IjG83k2QkGtCsvyrwT7kMQ4=",
+        "hash": "sha256-BtkSJpR+eGl0VHZ59mf17hCS92ZfGWUoPCbCTUUE2kg=",
         "owner": "Hubro",
         "repo": "tree-sitter-robot",
-        "rev": "0f010f439e7873db42d3aabae8a48a8f61a89910"
+        "rev": "93c48ca74274a60688a3beda7f6c8ae3145efce7"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -1734,10 +1734,10 @@
   "slint": {
     "nurl": {
       "args": {
-        "hash": "sha256-ugdB7gN3zTAGLm9Jk2hjuuZWxIYxEWYXW72qLpXM+1Q=",
+        "hash": "sha256-CeNOS8u3kKkD5+3OyFyGq0MOWYF0lPrqlsZ6Jii7dvE=",
         "owner": "slint-ui",
         "repo": "tree-sitter-slint",
-        "rev": "68b25244cec6eb9d7f8f790ef781c29c822d8f84"
+        "rev": "f94f96ce093ec153f037228ac2fac5f1a3cd9ac6"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -1986,10 +1986,10 @@
   "qmljs": {
     "nurl": {
       "args": {
-        "hash": "sha256-Hf8LfrN3YjN9hpGtTVmK3ZjJ/b/fsRCg9FG7hSSj/mk=",
+        "hash": "sha256-Yn3/adOETfPHBVCIVfI5qXUwC2wQr14pbhK2aUtdCiY=",
         "owner": "yuja",
         "repo": "tree-sitter-qmljs",
-        "rev": "0b2b25bcaa7d4925d5f0dda16f6a99c588a437f1"
+        "rev": "de96ed62abded51fcdfcbeaaa120e0dd0d20c697"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -2142,10 +2142,10 @@
   "gas": {
     "nurl": {
       "args": {
-        "hash": "sha256-HyLNnmK4jud2Ndkc+5MY9MlASh/ehPA/eQATsCVGcUw=",
+        "hash": "sha256-Fm0KxYLJpcfKPwo4HPx6pNeDrIOQAMBXirkSB7R9c+A=",
         "owner": "sirius94",
         "repo": "tree-sitter-gas",
-        "rev": "60f443646b20edee3b7bf18f3a4fb91dc214259a"
+        "rev": "5d6c0a0b4d7b6f35913906ba922fe38064a9bede"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -2274,10 +2274,10 @@
   "just": {
     "nurl": {
       "args": {
-        "hash": "sha256-vn4YerjgEn0oVwMYXRb8Kp+Li4e9jQ0s9DbFEnj45+U=",
+        "hash": "sha256-ZKgn869O3eB5SmVilhxB9GQe9vCGXckJbWFKYnPtDD8=",
         "owner": "poliorcetics",
         "repo": "tree-sitter-just",
-        "rev": "f749ec853adcacc5f14e9ec375f244104e033d88"
+        "rev": "00859eebfb774d371af174ea1e582d46e697b469"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -2490,10 +2490,10 @@
   "templ": {
     "nurl": {
       "args": {
-        "hash": "sha256-Dy/6XxrAUrLwcYTYOhLAU6iZb8c5XgplB/AdZbq0S9c=",
+        "hash": "sha256-dL8RYzGRXpdIa2/aze5GNg7/Kq+I5IZKqgbW2qKv2EU=",
         "owner": "vrischmann",
         "repo": "tree-sitter-templ",
-        "rev": "47594c5cbef941e6a3ccf4ddb934a68cf4c68075"
+        "rev": "68d6707ed20159ae7525241b8161c126dc1c620c"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -2911,10 +2911,10 @@
     "nurl": {
       "args": {
         "domain": "codeberg.org",
-        "hash": "sha256-2Re/9TXRNLVmbq7iAFVgTj4Xt1P1yXjlWaLdNHC8ePU=",
+        "hash": "sha256-FtzYqeurwXBtO0gyc8zwh3/qc2MRyce7yr+uLZiY0xc=",
         "owner": "spade-lang",
         "repo": "tree-sitter-spade",
-        "rev": "996aaabea9a9fbe498ae0876356028a78e6ef8db"
+        "rev": "4eb2fc0173e48564421721f8e4f25a0fde89ac70"
       },
       "fetcher": "fetchFromGitea"
     },
@@ -3067,10 +3067,10 @@
   "ink": {
     "nurl": {
       "args": {
-        "hash": "sha256-aVSaj9cS0fHRp6SIfjSL2FiZmchL5OksRbKVC8eCAxo=",
-        "owner": "rhizoome",
+        "hash": "sha256-qbGyhza2/KodyXA+8aVp74DPNyjcuFU9oqVWLt/66WE=",
+        "owner": "wldmr",
         "repo": "tree-sitter-ink",
-        "rev": "8486e9b1627b0bc6b2deb9ee8102277a7c1281ac"
+        "rev": "632072bab485ab4c705c39cb9aae9eaeac6893ba"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -3211,10 +3211,10 @@
   "caddyfile": {
     "nurl": {
       "args": {
-        "hash": "sha256-bLWItZ8axo4i6q8fej64bs40mVBNKRFWGdq1zII5oHc=",
+        "hash": "sha256-piaKIUZDc4wJOW6O1enO6J1Jg4g3Rlj+HJy6aImIigo=",
         "owner": "caddyserver",
         "repo": "tree-sitter-caddyfile",
-        "rev": "683332a6430675abfd9867201ef47b2b99bdb266"
+        "rev": "15437433b7deec0f0431fb4a5bedb64ecae01513"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -3332,12 +3332,12 @@
   "slisp": {
     "nurl": {
       "args": {
-        "hash": "sha256-ciolUtCf2e7VXmSIR8Zk4fQAGCeHoIQekYi2LVq7Hpg=",
-        "owner": "xenogenics",
+        "hash": "sha256-xx+g85kEmRNOIHynAvNOZPq2YAcArOMHvM24RUR8iio=",
+        "owner": "~xguerin",
         "repo": "tree-sitter-slisp",
-        "rev": "29f9c6707ce9dfc2fc915d175ec720b207f179f3"
+        "rev": "e14f62169145d9661c1ab16790f527770d157bb8"
       },
-      "fetcher": "fetchFromGitHub"
+      "fetcher": "fetchFromSourcehut"
     },
     "subpath": null
   },
@@ -3408,6 +3408,18 @@
         "owner": "rockorager",
         "repo": "tree-sitter-scfg",
         "rev": "d850fd470445d73de318a21d734d1e09e29b773c"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "sgf": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-40gUZfJH3QhvxALwr4bUryIo7IXwMF2HNsNk1SrpGHs=",
+        "owner": "lykahb",
+        "repo": "tree-sitter-sgf",
+        "rev": "b7e0fb713b29495722e056fdc3dc4f889f6d6ed2"
       },
       "fetcher": "fetchFromGitHub"
     },
@@ -3536,6 +3548,18 @@
     },
     "subpath": null
   },
+  "moonbit": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-JiQNymLy6BSBQKFbinud4uxVOOu5gvCrTBQiJFRJu0c=",
+        "owner": "moonbitlang",
+        "repo": "tree-sitter-moonbit",
+        "rev": "36191d7fe4ec4298c8c1f251af6a82939f8e9a67"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
   "concerto": {
     "nurl": {
       "args": {
@@ -3543,6 +3567,78 @@
         "owner": "accordproject",
         "repo": "concerto-tree-sitter",
         "rev": "920ba23ea93af56b19dfc38fcddf80b3ddc62685"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "puppet": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-bO5g5AdhzpB13yHklpAndUHIX7Rvd7OMjH0Ds2ATA6Q=",
+        "owner": "tree-sitter-grammars",
+        "repo": "tree-sitter-puppet",
+        "rev": "15f192929b7d317f5914de2b4accd37b349182a6"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "p": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-tZIXecoXYsxpc5i/nF7DhD/0W3ElzcuyY6dnXgMbFWU=",
+        "owner": "battesonb",
+        "repo": "tree-sitter-p",
+        "rev": "701dcc1c72f425f78bc128d2b8031686a60ae058"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "xwiki": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-iGb8r2zNoYiOKhI63ck45RmeeEke0+FyCGSKtqY46rE=",
+        "owner": "battesonb",
+        "repo": "tree-sitter-xwiki",
+        "rev": "58010c62c63fabbf5a94762bfa8849d4733d1f6c"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "varlink": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-VGFzf3xMLBcHGTGcWQlK9zE3I+wgw3bF0ZMvI98jjn0=",
+        "owner": "bachorp",
+        "repo": "tree-sitter-varlink",
+        "rev": "a80ecffda60b28612cbda652e38d97c1d8b90568"
+      },
+      "fetcher": "fetchFromGitHub"
+    },
+    "subpath": null
+  },
+  "metamath": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-nmigwfHYceqGxUsyselG6zXZDlsjziXc43YedNcSt0U=",
+        "owner": "~m4dh0rs3",
+        "repo": "tree-sitter-metamath",
+        "rev": "d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d"
+      },
+      "fetcher": "fetchFromSourcehut"
+    },
+    "subpath": null
+  },
+  "batch": {
+    "nurl": {
+      "args": {
+        "hash": "sha256-c3z2EbwtKs+/2DErpMA0EsCglzIvIxXErnHRDW51J70=",
+        "owner": "wharflab",
+        "repo": "tree-sitter-batch",
+        "rev": "5fc5f54267ef9a78e7a5319b80e092194252aabf"
       },
       "fetcher": "fetchFromGitHub"
     },
