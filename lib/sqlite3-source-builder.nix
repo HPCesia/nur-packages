@@ -3,7 +3,6 @@
   lib,
   stdenv,
   fetchurl,
-  writeScript,
   sqlite,
 }: {
   version,
@@ -44,20 +43,13 @@ in
     inherit version src;
     inherit (src) passthru;
 
-    setupHook = writeScript "${finalAttrs.pname}-setup-hook" ''
-      sqliteFixupHook() {
-        runtimeDependencies+=('${lib.getLib sqlite}')
-        runtimeDependencies+=('${lib.getLib sqlcipher}')
-      }
-
-      preFixupHooks+=(sqliteFixupHook)
-    '';
-
+    # nixpkgs' dart-fixup-hook injects a literal quote into LD_LIBRARY_PATH,
+    # so point at absolute store paths instead of relying on it.
     postPatch = ''
       substituteInPlace lib/src/hook/compile/description.dart \
-        --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
+        --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('${lib.getLib sqlite}/lib/libsqlite3.so');"
       substituteInPlace lib/src/hook/compile/description.dart \
-        --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('sqlcipher');"
+        --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('${sqlcipher}/lib/libsqlcipher.so');"
     '';
 
     installPhase = ''
