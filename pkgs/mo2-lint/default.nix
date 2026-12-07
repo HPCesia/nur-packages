@@ -14,13 +14,13 @@
   p7zip,
   winetricks,
 }: let
-  version = "7.1.2";
+  version = "7.1.3";
 
   mo2-lint-src = fetchFromGitHub {
     owner = "Furglitch";
     repo = "modorganizer2-linux-installer";
     tag = version;
-    hash = "sha256-CwloBHciMJtn6swBHYa1WTVRFroXBiUEd2JBkmfPORk=";
+    hash = "sha256-BMoPXIrdKnxM/RR+rCxRUHp2yNjl3h7iQiueQnb+Ung=";
   };
 
   python-embed = fetchurl {
