@@ -57,7 +57,7 @@ in rec {
 
   musly-player = callPackage ./pkgs/musly-player {};
 
-  navibeat = callPackage ./pkgs/navibeat {};
+  navibeat = selfLib.removePackage "navibeat" "It updates frequently, but I neither used it nor reviewed its auto-update commits.";
 
   shimmie2 = callPackage ./pkgs/shimmie2 {};
 
