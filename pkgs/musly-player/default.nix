@@ -12,7 +12,7 @@
 }:
 flutter347.buildFlutterApplication rec {
   pname = "musly-player";
-  version = "2.0.3";
+  version = "2.1.0";
 
   passthru.updateScript = [(toString ./update.sh)];
 
@@ -20,7 +20,7 @@ flutter347.buildFlutterApplication rec {
     owner = "dddevid";
     repo = "Musly";
     tag = "v${version}";
-    hash = "sha256-Zr8mXs2Tk9LXX08/AO0VxlTuIat/W+VHp3OoB4PRwac=";
+    hash = "sha256-Chji9W7n6QRkZGR1rBtII2pv1WcRbuM4+4TmWqmfS6E=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
