@@ -52,7 +52,7 @@
 }:
 stdenv.mkDerivation rec {
   pname = "helium";
-  version = "0.22.7.1";
+  version = "0.23.0.1";
 
   passthru.updateScript = [(toString ./update.sh)];
   preferLocalBuild = true;
@@ -62,12 +62,12 @@ stdenv.mkDerivation rec {
     then
       fetchurl {
         url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-arm64_linux.tar.xz";
-        hash = "sha256-BYxize9KlsRrbX3sJZTOg015yk+Wagxh2Ltyc20msMs=";
+        hash = "sha256-UN+5g+19xqqMc3SUrr0k/d78y7b3oJr3KZ6x5c/Orpc=";
       }
     else
       fetchurl {
         url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz";
-        hash = "sha256-eTzO/hwYkCMK3Njaf3styZPrs61gzRdZIc3Fd4IH3M0=";
+        hash = "sha256-traWmlGyJzjVmOY1PshsIfTGn5vxMIyjzxi1d63o/CA=";
       };
 
   nativeBuildInputs = [
