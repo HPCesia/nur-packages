@@ -27,6 +27,10 @@ in rec {
 
   elio = callPackage ./pkgs/elio {};
 
+  floorp-bin = callPackage ./pkgs/floorp-bin {inherit floorp-bin-unwrapped;};
+
+  floorp-bin-unwrapped = callPackage ./pkgs/floorp-bin-unwrapped {};
+
   flyline = callPackage ./pkgs/flyline {};
 
   gitmal = callPackage ./pkgs/gitmal {};
