@@ -27,7 +27,9 @@ in rec {
 
   elio = callPackage ./pkgs/elio {};
 
-  floorp-bin = callPackage ./pkgs/floorp-bin {inherit floorp-bin-unwrapped;};
+  # Mirrors nixpkgs' all-packages.nix so `.override` reaches the firefox
+  # wrapper arguments (extraPolicies, nativeMessagingHosts, cfg, ...).
+  floorp-bin = pkgs.wrapFirefox floorp-bin-unwrapped {pname = "floorp-bin";};
 
   floorp-bin-unwrapped = callPackage ./pkgs/floorp-bin-unwrapped {};
 
