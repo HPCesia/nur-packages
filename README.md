@@ -13,8 +13,8 @@
 | `crush` | [crush](https://github.com/charmbracelet/crush) | `1.0.0` | [FSL-1.1-MIT](https://spdx.org/licenses/FSL-1.1-MIT.html) | Glamourous AI coding agent for your favourite terminal |
 | `dcg` | [dcg](https://github.com/Dicklesworthstone/destructive_command_guard) | `0.18.1` | **Unfree** | PreToolUse hook that blocks destructive shell commands for AI coding agents |
 | `elio` | [elio](https://github.com/elio-fm/elio) | `1.15.0` | [MIT](https://spdx.org/licenses/MIT.html) | Snappy, batteries-included terminal file manager with rich previews, inline images, bulk actions, and trash support |
-| `floorp-bin` | [floorp-bin](https://floorp.app/) | `12.21.1` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Fork of Firefox that seeks balance between versatility, privacy and web openness |
-| `floorp-bin-unwrapped` | [floorp-bin-unwrapped](https://floorp.app/) | `12.21.1` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Fork of Firefox that seeks balance between versatility, privacy and web openness |
+| `floorp-bin` | [floorp-bin](https://floorp.app/) | `12.21.5` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Fork of Firefox that seeks balance between versatility, privacy and web openness |
+| `floorp-bin-unwrapped` | [floorp-bin-unwrapped](https://floorp.app/) | `12.21.5` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Fork of Firefox that seeks balance between versatility, privacy and web openness |
 | `flyline` | [flyline](https://github.com/HalFrgrd/flyline) | `1.11.0` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | Bash plugin to replace readline for a modern line editing experience |
 | `gitmal` | [gitmal](https://github.com/antonmedv/gitmal) | `1.0.2` | [MIT](https://spdx.org/licenses/MIT.html) |  A static page generator for repos |
 | `hardware-quality` | [hardware-quality](https://github.com/xykt/HardwareQuality) | `0-unstable-2026-11-04` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Hardware quality check script for Linux servers and VPS |
