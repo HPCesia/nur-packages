@@ -22,7 +22,7 @@
 | `harmonoid` | [harmonoid](https://harmonoid.com/) | `0.3.40` | **Unfree** | Plays & manages your music library. Looks beautiful & juicy. |
 | `harmonyos-cmdline-tools` | [harmonyos-cmdline-tools](https://developer.huawei.com/consumer/en/download/) | `26.0.0.865` | **Unfree** | Command line tools and SDK for HarmonyOS and OpenHarmony application development |
 | `helium` | [helium](https://helium.computer/) | `0.23.1.1` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | Private, fast, and honest web browser based on ungoogled-chromium |
-| `hokit` | [hokit](https://github.com/yabi-zzh/HoKit) | `2.0.3` | **Unfree** | All-in-one HarmonyOS NEXT app development toolkit |
+| `hokit` | [hokit](https://github.com/yabi-zzh/HoKit) | `2.1.1` | **Unfree** | All-in-one HarmonyOS NEXT app development toolkit |
 | `kelivo` | [kelivo](https://github.com/Chevey339/kelivo) | `1.3.5` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | LLM chat client |
 | `localbooru-bin` | [localbooru-bin](https://github.com/resucutie/localbooru) | `1.6.1` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | Cross platform local booru collection that exclusively works on local storage, without selfhosting |
 | `lxgw-marker-gothic` | [lxgw-marker-gothic](https://github.com/lxgw/LxgwMarkerGothic) | `1.013` | [OFL-1.1](https://spdx.org/licenses/OFL-1.1.html) | Open-source Chinese font derived from Tanugo |
