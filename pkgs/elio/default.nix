@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "elio";
-  version = "1.15.0";
+  version = "1.16.0";
 
   src = fetchFromGitHub {
     owner = "elio-fm";
     repo = "elio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tHfkNnt5o91VVKHCCRUEJEcdLMYYy5QQC5+E0zT1veQ=";
+    hash = "sha256-eLByrbkUhTfUVClm+FZStpuZ5sESbjYboU7CApznxV0=";
   };
 
-  cargoHash = "sha256-hNyR4uEJIs01+ztzAMFmY35FKWJpP4ETQ24mpBKnK+A=";
+  cargoHash = "sha256-BBslBLnO7Ax1RL5aV+HK8G6UlC6E/kwvSUwgwsabGKA=";
   doCheck = false;
 
   nativeBuildInputs = [pkg-config];
