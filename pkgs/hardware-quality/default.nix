@@ -35,15 +35,15 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "hardware-quality";
-  version = "0-unstable-2026-11-04";
+  version = "0-unstable-2026-12-12";
 
   preferLocalBuild = true;
 
   src = fetchFromGitHub {
     owner = "xykt";
     repo = "HardwareQuality";
-    rev = "229e1934dc4681c4e2e304f25996ad85c4025f16";
-    hash = "sha256-nT+YmfQmPp3ZyxKZtuJGgoKV+6b87SwvFKUnl91Jvic=";
+    rev = "55af322f1f2c0b4f2aac15b7c473748f4a036d80";
+    hash = "sha256-hB+ge9Ma3B7DaFL2Pz7rU4kTUtdZExuXpXy7gP/AbxI=";
   };
 
   nativeBuildInputs = [makeWrapper];

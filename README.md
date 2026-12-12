@@ -17,8 +17,8 @@
 | `floorp-bin-unwrapped` | [floorp-bin-unwrapped](https://floorp.app/) | `12.21.5` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | Fork of Firefox that seeks balance between versatility, privacy and web openness |
 | `flyline` | [flyline](https://github.com/HalFrgrd/flyline) | `1.11.0` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | Bash plugin to replace readline for a modern line editing experience |
 | `gitmal` | [gitmal](https://github.com/antonmedv/gitmal) | `1.0.2` | [MIT](https://spdx.org/licenses/MIT.html) |  A static page generator for repos |
-| `hardware-quality` | [hardware-quality](https://github.com/xykt/HardwareQuality) | `0-unstable-2026-11-04` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Hardware quality check script for Linux servers and VPS |
-| `hardware-quality-free` | [hardware-quality](https://github.com/xykt/HardwareQuality) | `0-unstable-2026-11-04` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Hardware quality check script for Linux servers and VPS |
+| `hardware-quality` | [hardware-quality](https://github.com/xykt/HardwareQuality) | `0-unstable-2026-12-12` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Hardware quality check script for Linux servers and VPS |
+| `hardware-quality-free` | [hardware-quality](https://github.com/xykt/HardwareQuality) | `0-unstable-2026-12-12` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Hardware quality check script for Linux servers and VPS |
 | `harmonoid` | [harmonoid](https://harmonoid.com/) | `0.3.40` | **Unfree** | Plays & manages your music library. Looks beautiful & juicy. |
 | `harmonyos-cmdline-tools` | [harmonyos-cmdline-tools](https://developer.huawei.com/consumer/en/download/) | `26.0.0.865` | **Unfree** | Command line tools and SDK for HarmonyOS and OpenHarmony application development |
 | `helium` | [helium](https://helium.computer/) | `0.23.1.1` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | Private, fast, and honest web browser based on ungoogled-chromium |
