@@ -51,6 +51,8 @@ in rec {
 
   kelivo = callPackage ./pkgs/kelivo {};
 
+  komga = callPackage ./pkgs/komga {};
+
   lxgw-marker-gothic = callPackage ./pkgs/lxgw-marker-gothic {};
 
   lxgw-neozhisong = callPackage ./pkgs/lxgw-neozhisong {};
