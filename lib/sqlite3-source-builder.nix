@@ -9,6 +9,8 @@
   src,
   ...
 }: let
+  packageRoot = src.passthru.packageRoot or ".";
+
   sqlcipher = let
     system-alias = {
       x86_64-linux = "x64.linux";
@@ -28,6 +30,8 @@
             _3_5_2-aarch64-linux = "sha256-LMKxM9hJXdCGytVuYSro3iYbMuDwDk6fcqvzVYHD7s0=";
             _3_6_0-x86_64-linux = "sha256-zQkSbJ6FGR8rT1fmwLzSMsdIH1b7HWWbeTdMytIb/vk=";
             _3_6_0-aarch64-linux = "sha256-MHt26xqayuRRfM6iJTAiC6Pe7ez7FuWiY1ZLaqEwwp8=";
+            _3_9_1-x86_64-linux = "sha256-4Dw8iqUZzlgb/4jXIDv37xAfh2dQrNTgp78s8FWq4PE=";
+            _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
           }
           .${
             "_" + (lib.replaceStrings ["."] ["_"] version) + "-" + stdenv.hostPlatform.system
@@ -46,9 +50,9 @@ in
     # nixpkgs' dart-fixup-hook injects a literal quote into LD_LIBRARY_PATH,
     # so point at absolute store paths instead of relying on it.
     postPatch = ''
-      substituteInPlace lib/src/hook/compile/description.dart \
+      substituteInPlace "${packageRoot}/lib/src/hook/compile/description.dart" \
         --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('${lib.getLib sqlite}/lib/libsqlite3.so');"
-      substituteInPlace lib/src/hook/compile/description.dart \
+      substituteInPlace "${packageRoot}/lib/src/hook/compile/description.dart" \
         --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('${sqlcipher}/lib/libsqlcipher.so');"
     '';
 

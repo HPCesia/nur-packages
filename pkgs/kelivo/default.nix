@@ -12,18 +12,20 @@
 }:
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "kelivo";
-  version = "1.3.5";
+  version = "1.3.10";
 
   src = fetchFromGitHub {
     owner = "Chevey339";
     repo = "kelivo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yhW9IoLAtIRG6ZKolLlYo5kquPd5nFjLY+7z8EtXn9w=";
+    hash = "sha256-SXPvvfkWTjtKLwZosGfODsrw96Rzm1zITNeTqxvKM/s=";
   };
 
   passthru.updateScript = [(toString ./update.sh)];
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
+
+  gitHashes.sqlite3 = "sha256-UGpFt/3j+Udmdb8SS/dY0r0C9i+E9Qhu6sGvEt2RIzE=";
 
   customSourceBuilders.sqlite3 = selfLib.sqlite3SourceBuilder;
 
