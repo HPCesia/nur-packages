@@ -1,0 +1,69 @@
+name: Save Nix store
+description: Save newly added Nix store paths using actions/cache
+
+inputs:
+  key:
+    description: Cache key
+    required: true
+  gc-max-store-size:
+    description: Collect Nix store garbage until the store size is at most this value (bytes or K/M/G suffix) before saving a new cache
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Prepare Nix store cache
+      env:
+        GC_MAX_STORE_SIZE: ${{ inputs.gc-max-store-size }}
+      shell: bash
+      run: |
+        export LC_ALL=C
+        if [ ! -f /tmp/nix-store-before ]; then
+          : > /tmp/nix-store-before
+        fi
+        gc_max_store_size=$GC_MAX_STORE_SIZE
+        if [ -n "$gc_max_store_size" ]; then
+          case "$gc_max_store_size" in
+            *[!0-9KMG]*)
+              echo "Invalid gc-max-store-size: $gc_max_store_size" >&2
+              ;;
+            *)
+              case "$gc_max_store_size" in
+                *K) gc_size=${gc_max_store_size%K}; gc_mult=1024 ;;
+                *M) gc_size=${gc_max_store_size%M}; gc_mult=1048576 ;;
+                *G) gc_size=${gc_max_store_size%G}; gc_mult=1073741824 ;;
+                *) gc_size=$gc_max_store_size; gc_mult=1 ;;
+              esac
+              case "$gc_size" in
+                ''|*[!0-9]*)
+                  echo "Invalid gc-max-store-size: $gc_max_store_size" >&2
+                  ;;
+                *)
+                  gc_size=$(printf '%s' "$gc_size" | sed 's/^0*//')
+                  [ -n "$gc_size" ] || gc_size=0
+                  gc_max_bytes=$((gc_size * gc_mult))
+                  store_size=$(nix path-info --json --all | jq '[(if type == "object" then .info else . end)[] | .narSize] | add // 0')
+                  if [ "$store_size" -gt "$gc_max_bytes" ]; then
+                    nix store gc --max $((store_size - gc_max_bytes))
+                  fi
+                  ;;
+              esac
+              ;;
+          esac
+        fi
+        nix path-info --all | sort > /tmp/nix-store-after
+        comm -13 /tmp/nix-store-before /tmp/nix-store-after > /tmp/nix-store-new
+        rm -rf /tmp/nix-cache
+        mkdir -p /tmp/nix-cache
+        : > /tmp/nix-cache/db.txt
+        if [ -s /tmp/nix-store-new ]; then
+          sed 's|^/nix/store/||' /tmp/nix-store-new > /tmp/nix-store-new-basenames
+          tar -C /nix/store -cf /tmp/nix-cache/store.tar -T /tmp/nix-store-new-basenames
+          xargs -r nix-store --dump-db < /tmp/nix-store-new > /tmp/nix-cache/db.txt
+        fi
+    - name: Save Nix store cache
+      uses: https://github.com/actions/cache/save@v4
+      with:
+        path: /tmp/nix-cache
+        key: ${{ inputs.key }}

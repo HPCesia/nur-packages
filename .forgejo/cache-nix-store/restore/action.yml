@@ -1,0 +1,39 @@
+name: Restore Nix store
+description: Restore cached Nix store paths using actions/cache
+
+inputs:
+  key:
+    description: Cache key
+    required: true
+  restore-keys:
+    description: Newline-separated restore key prefixes
+    required: false
+    default: ""
+
+outputs:
+  cache-hit:
+    description: "`true` when the cache was restored using the exact key"
+    value: ${{ steps.restore.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - name: Record baseline Nix store
+      shell: bash
+      run: |
+        export LC_ALL=C
+        nix path-info --all | sort > /tmp/nix-store-before
+    - name: Restore cached Nix store archive
+      id: restore
+      uses: https://github.com/actions/cache/restore@v4
+      with:
+        path: /tmp/nix-cache
+        key: ${{ inputs.key }}
+        restore-keys: ${{ inputs.restore-keys }}
+    - name: Import cached Nix store paths
+      shell: bash
+      run: |
+        if [ -s /tmp/nix-cache/store.tar ]; then
+          tar --skip-old-files -C /nix/store -xf /tmp/nix-cache/store.tar
+          nix-store --load-db < /tmp/nix-cache/db.txt
+        fi
