@@ -43,7 +43,13 @@ runs:
                   gc_size=$(printf '%s' "$gc_size" | sed 's/^0*//')
                   [ -n "$gc_size" ] || gc_size=0
                   gc_max_bytes=$((gc_size * gc_mult))
-                  store_size=$(nix path-info --json --all | jq '[(if type == "object" then .info else . end)[] | .narSize] | add // 0')
+                  nix_json_args=""
+                  nix_major_minor=$(nix --version | sed -n 's/^[^0-9]*\([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1 \2/p')
+                  set -- $nix_major_minor
+                  if [ "$#" -eq 2 ] && { [ "$1" -gt 2 ] || { [ "$1" -eq 2 ] && [ "$2" -ge 33 ]; }; }; then
+                    nix_json_args="--json-format 2"
+                  fi
+                  store_size=$(nix path-info --json $nix_json_args --all | jq 'if type == "object" and has("info") then .info else . end | map(.narSize) | add // 0')
                   if [ "$store_size" -gt "$gc_max_bytes" ]; then
                     nix store gc --max $((store_size - gc_max_bytes))
                   fi
