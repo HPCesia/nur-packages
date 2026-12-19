@@ -5,7 +5,7 @@
   installFonts,
   nix-update-script,
 }: let
-  version = "1.015";
+  version = "1.016";
 in
   stdenvNoCC.mkDerivation {
     pname = "lxgw-marker-gothic";
@@ -13,7 +13,7 @@ in
 
     src = fetchzip {
       url = "https://github.com/lxgw/LxgwMarkerGothic/releases/download/v${version}/LxgwMarkerGothic-v${version}.zip";
-      hash = "sha256-o264UOCjVz1YzczLpC1z8o0GyDunY0bOCqNArEcpA9c=";
+      hash = "sha256-3Ak+geLXCoRoQKG+wn7Lm+OZ42OShKQdiOTz+NloIeI=";
     };
 
     nativeBuildInputs = [installFonts];
