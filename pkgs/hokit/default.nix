@@ -6,11 +6,11 @@
   nix-update-script,
 }: let
   pname = "hokit";
-  version = "2.1.1";
+  version = "2.2.0";
 
   src = fetchurl {
     url = "https://github.com/yabi-zzh/HoKit/releases/download/v${version}/HoKit-linux-x86_64-${version}.AppImage";
-    hash = "sha256-c9mKuLglxn9EDEPsvDpTAR4JF48+9adHMTBt3rkHJtI=";
+    hash = "sha256-b8FVUcx1+0ptUcEdjG20eRNB5d/HUc7a+eo/I6cV5S8=";
   };
 
   # sharp 0.34.5 bundles a libvips that statically links GLib, which crashes
