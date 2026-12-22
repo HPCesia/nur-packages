@@ -4,7 +4,7 @@
   stdenv,
   buildGo127Module,
   fetchFromGitHub,
-  git,
+  gitMinimal,
   installShellFiles,
   nix-update-script,
   procps,
@@ -47,7 +47,7 @@ buildGo127Module (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
-    git
+    gitMinimal
     # TestServiceDetectsRealProcess lists the process table via ps(1).
     procps
     writableTmpDirAsHomeHook
@@ -70,11 +70,6 @@ buildGo127Module (finalAttrs: {
     homepage = "https://github.com/charmbracelet/crush";
     changelog = "https://github.com/charmbracelet/crush/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.fsl11Mit;
-    maintainers = with lib.maintainers; [
-      x123
-      malik
-      davinci42
-    ];
     mainProgram = "crush";
   };
 })
