@@ -9,6 +9,7 @@
   gst_all_1,
   keybinder3,
   libappindicator,
+  libsecret,
 }:
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "kelivo";
@@ -38,6 +39,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
     gst_all_1.gstreamer
     keybinder3
     libappindicator
+    libsecret
   ];
 
   desktopItems = [
