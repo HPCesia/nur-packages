@@ -30,6 +30,7 @@
 | `lxgw-neozhisong` | [lxgw-neozhisong](https://github.com/lxgw/LxgwNeoZhiSong) | `1.071` | [IPA](https://spdx.org/licenses/IPA.html) | Chinese serif font derived from IPAex Mincho and IPAmj Mincho |
 | `miaomiaowu` | [miaomiaowu](https://github.com/iluobei/miaomiaowu) | `0.10.1` | [MIT](https://spdx.org/licenses/MIT.html) | Personal Clash subscriptions management system |
 | `mo2-lint` | [mo2-lint](https://github.com/Furglitch/modorganizer2-linux-installer) | `7.1.3` | [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) | An easy-to-use Mod Organizer 2 installer for Linux |
+| `monbooru` | [monbooru](https://github.com/monbooru/monbooru) | `1.25.1` | [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) | Private, lightweight and fast booru for a local media collection |
 | `musly-player` | [musly-player](https://github.com/dddevid/Musly) | `2.1.0` | [CC-BY-NC-SA-4.0](https://spdx.org/licenses/CC-BY-NC-SA-4.0.html) | A beautiful Flutter music streaming client for Subsonic-compatible servers with a modern Apple Music-inspired UI. |
 | `realitlscanner` | [realitlscanner](https://github.com/XTLS/RealiTLScanner) | `0.2.3` | [MPL-2.0](https://spdx.org/licenses/MPL-2.0.html) | A TLS server certificate scanner for real IP discovery |
 | `shimmie2` | [shimmie2](https://github.com/shish/shimmie2) | `2.12.15` | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) | An easy-to-install community image gallery (aka booru) |
