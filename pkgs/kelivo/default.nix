@@ -13,13 +13,13 @@
 }:
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "kelivo";
-  version = "1.3.10";
+  version = "1.3.11";
 
   src = fetchFromGitHub {
     owner = "Chevey339";
     repo = "kelivo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SXPvvfkWTjtKLwZosGfODsrw96Rzm1zITNeTqxvKM/s=";
+    hash = "sha256-ujcnrjSxzM3UdbTXWbDSlRttVmonoo2YOeTcD6L//4k=";
   };
 
   passthru.updateScript = [(toString ./update.sh)];
