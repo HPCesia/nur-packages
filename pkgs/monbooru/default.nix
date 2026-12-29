@@ -2,10 +2,13 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  ffmpeg-headless,
+  makeWrapper,
   nix-update-script,
 }: let
   version = "1.25.1";
   webModule = "github.com/monbooru/monbooru/internal/web";
+  ffmpegWithJxl = ffmpeg-headless.override {withJxl = true;};
 in
   buildGoModule (finalAttrs: {
     pname = "monbooru";
@@ -24,6 +27,8 @@ in
 
     env.CGO_ENABLED = "0";
 
+    nativeBuildInputs = [makeWrapper];
+
     ldflags = [
       "-s"
       "-w"
@@ -39,6 +44,8 @@ in
         install -Dm644 "packaging/icons/monbooru-$size.png" \
           "$out/share/icons/hicolor/''${size}x''${size}/apps/monbooru.png"
       done
+      wrapProgram $out/bin/monbooru \
+        --prefix PATH : ${ffmpegWithJxl}/bin
     '';
 
     passthru.updateScript = nix-update-script {};
