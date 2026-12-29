@@ -5,6 +5,7 @@
   ffmpeg-headless,
   makeWrapper,
   nix-update-script,
+  desktop ? false,
 }: let
   version = "1.25.1";
   webModule = "github.com/monbooru/monbooru/internal/web";
@@ -29,14 +30,16 @@ in
 
     nativeBuildInputs = [makeWrapper];
 
-    ldflags = [
-      "-s"
-      "-w"
-      "-X ${webModule}.Version=v${version}"
-      "-X ${webModule}.RepoURL=https://github.com/monbooru/monbooru"
-      "-X ${webModule}.DocURL=https://monbooru.github.io/mondocs/index.html"
-      "-X ${webModule}.Package=nix"
-    ];
+    ldflags =
+      [
+        "-s"
+        "-w"
+        "-X ${webModule}.Version=v${version}"
+        "-X ${webModule}.RepoURL=https://github.com/monbooru/monbooru"
+        "-X ${webModule}.DocURL=https://monbooru.github.io/mondocs/index.html"
+        "-X ${webModule}.Package=nix"
+      ]
+      ++ lib.optional desktop "-X main.defaultDesktop=true";
 
     postInstall = ''
       install -Dm644 packaging/monbooru.desktop $out/share/applications/monbooru.desktop
