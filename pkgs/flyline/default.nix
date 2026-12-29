@@ -20,7 +20,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-zuYcgyxPqEM8ZH3RaF1EvlsAd8ohqnD3keMb+eMCumU=";
 
-  patches = [./no-delete-line.patch];
   doCheck = false;
 
   # macOS-only: fix Mach-O reproducibility leaks and re-add -undefined
