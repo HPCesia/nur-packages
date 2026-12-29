@@ -5,6 +5,7 @@
   gallery-dl,
   makeWrapper,
   nix-update-script,
+  desktop ? false,
 }: let
   version = "1.15.1";
   webModule = "github.com/monbooru/monloader/internal/web";
@@ -28,15 +29,16 @@ in
 
     nativeBuildInputs = [makeWrapper];
 
-    ldflags = [
-      "-s"
-      "-w"
-      "-X ${webModule}.Version=v${version}"
-      "-X ${webModule}.RepoURL=https://github.com/monbooru/monloader"
-      "-X ${webModule}.DocURL=https://monbooru.github.io/mondocs/addons/monloader/index.html"
-      "-X ${webModule}.Package=nix"
-      "-X main.defaultDesktop=true"
-    ];
+    ldflags =
+      [
+        "-s"
+        "-w"
+        "-X ${webModule}.Version=v${version}"
+        "-X ${webModule}.RepoURL=https://github.com/monbooru/monloader"
+        "-X ${webModule}.DocURL=https://monbooru.github.io/mondocs/addons/monloader/index.html"
+        "-X ${webModule}.Package=nix"
+      ]
+      ++ lib.optional desktop "-X main.defaultDesktop=true";
 
     postInstall = ''
       install -Dm644 packaging/monloader.desktop $out/share/applications/monloader.desktop
