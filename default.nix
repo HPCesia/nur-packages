@@ -67,6 +67,8 @@ in rec {
 
   monbooru = callPackage ./pkgs/monbooru {};
 
+  monloader = callPackage ./pkgs/monloader {};
+
   musly-player = callPackage ./pkgs/musly-player {};
 
   navibeat = selfLib.removePackage "navibeat" "It updates frequently, but I neither used it nor reviewed its auto-update commits.";
