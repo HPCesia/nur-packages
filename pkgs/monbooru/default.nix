@@ -7,7 +7,7 @@
   nix-update-script,
   desktop ? false,
 }: let
-  version = "1.25.1";
+  version = "2.0.0";
   webModule = "github.com/monbooru/monbooru/internal/web";
   ffmpegWithJxl = ffmpeg-headless.override {withJxl = true;};
 in
@@ -19,10 +19,10 @@ in
       owner = "monbooru";
       repo = "monbooru";
       tag = "v${version}";
-      hash = "sha256-AIiIVaKw1VRRTWLYvaBQSdM31P69QCX0f5omlylI65M=";
+      hash = "sha256-xfYHXs1bsPN/Wq2gYmmG6P1NvarI9yZ1y3YJ9da9IGk=";
     };
 
-    vendorHash = "sha256-7529npSBAB8bgDDCYzfnwHbQthx8ZxF0LN3v83cOaFQ=";
+    vendorHash = "sha256-nTBPY+MdrfMq184TTFWde3tuwIll9ZJ1USqe6NJDFVc=";
 
     subPackages = ["./cmd/monbooru"];
 
