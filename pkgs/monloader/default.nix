@@ -7,7 +7,7 @@
   nix-update-script,
   desktop ? false,
 }: let
-  version = "1.15.1";
+  version = "2.0.0";
   webModule = "github.com/monbooru/monloader/internal/web";
 in
   buildGoModule (finalAttrs: {
@@ -18,10 +18,10 @@ in
       owner = "monbooru";
       repo = "monloader";
       tag = "v${version}";
-      hash = "sha256-P4DwTjQdClmKV2CZELSXHBji5wvORtypguBgFWVc+cw=";
+      hash = "sha256-pTbAxAL17zPslxTwZleE5vPxA1aJMjGiI6tTzivz2J8=";
     };
 
-    vendorHash = "sha256-Tfej+Mdrfe029FSo5On77AkEHhtgCQBK4vPfKvd7dOI=";
+    vendorHash = "sha256-LdwWjNL7QJ1ay1wj6Gwpfs3ZTzwjD8yp1KMmyLGU2Qc=";
 
     subPackages = ["./cmd/monloader"];
 
